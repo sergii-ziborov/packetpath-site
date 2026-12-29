@@ -21,6 +21,8 @@ p {text-wrap:pretty}
 .bar {border-bottom:1px solid var(--edge); padding-block:1.2rem}
 .brand {gap:.65rem; color:var(--text); font-size:1.4rem; font-weight:800; letter-spacing:-.023em; text-decoration:none}
 .brand img {width:44px;height:auto;border-radius:12px}
+.language {display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 .85rem;border-radius:.85rem;background:var(--panel);color:var(--mint);font-size:.95rem;font-weight:700;text-decoration:none}
+.bar nav {margin-left:auto}
 nav,.footlinks {gap:clamp(1.1rem,3vw,2.1rem)}
 nav a,footer a {text-decoration:none; color:var(--muted)}
 nav a {font-size:1rem; min-height:44px; display:flex; align-items:center}
@@ -90,13 +92,16 @@ details[open] p {padding-bottom:1.1rem}
   footer {align-items:start;flex-direction:column-reverse;gap:.95rem}
   .footlinks {row-gap:.55rem}
 }
-@media(max-width:660px){
-  body {font-size:1rem}
-  .bar {flex-direction:column;align-items:start;gap:.4rem;padding:.75rem 0 0}
+@media(max-width:780px){
+  .bar {display:grid;grid-template-columns:1fr auto;gap:.4rem;padding:.75rem 0 0}
+  .language {grid-column:2;grid-row:1}
   .brand {font-size:1.28rem}
   .brand img {width:36px;border-radius:10px}
-  nav {width:100%;justify-content:space-between;gap:0}
+  nav {grid-column:1/-1;width:100%;justify-content:space-between;gap:0}
   nav a {font-size:.92rem}
+}
+@media(max-width:660px){
+  body {font-size:1rem}
   .hero {gap:2.1rem;padding-block:2.1rem}
   .hero h1 {margin-block:.6rem .85rem;font-size:clamp(2.45rem,10.6vw,3.4rem)}
   .hero p:not(.overline),.intro p:last-child {font-size:1.055rem}
